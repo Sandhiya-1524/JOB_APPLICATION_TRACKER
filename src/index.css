@@ -1,16 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap');
 
 :root {
-  --bg-gradient: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  --bg-gradient: linear-gradient(135deg, #f7f5f0 0%, #ebe5d9 100%);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(212, 193, 165, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(62, 49, 36, 0.08);
   
-  --text-primary: #ffffff;
-  --text-secondary: #a0a0b0;
+  --text-primary: #3e3124;
+  --text-secondary: #786854;
   
-  --accent-color: #6366f1;
-  --accent-hover: #4f46e5;
+  --accent-color: #a68d6d;
+  --accent-hover: #8c7355;
   
   --status-applied: #3b82f6;
   --status-interviewing: #f59e0b;
@@ -25,7 +25,7 @@
 }
 
 body {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Lato', sans-serif;
   background: var(--bg-gradient);
   color: var(--text-primary);
   min-height: 100vh;
@@ -35,17 +35,17 @@ body {
 /* Glassmorphism utility */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
   box-shadow: var(--glass-shadow);
 }
 
 .app-container {
-  max-width: 1000px;
+  width: 100%;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2rem 4%;
 }
 
 /* Header */
@@ -59,11 +59,10 @@ body {
 }
 
 .header h1 {
-  font-size: 2.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
   font-weight: 700;
-  background: linear-gradient(90deg, #fff, #a0a0b0);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);
 }
 
 .header-icon {
@@ -77,10 +76,11 @@ body {
 }
 
 .form-section h2, .list-section h2 {
-  font-size: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* Form */
@@ -113,8 +113,8 @@ body {
 input, select {
   width: 100%;
   padding: 0.75rem 1rem;
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(212, 193, 165, 0.8);
   border-radius: 8px;
   color: var(--text-primary);
   font-family: inherit;
@@ -125,16 +125,16 @@ input, select {
 input:focus, select:focus {
   outline: none;
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 2px rgba(166, 141, 109, 0.2);
 }
 
 input::placeholder {
-  color: rgba(255, 255, 255, 0.3);
+  color: #b5a491;
 }
 
 option {
-  background: #2a2a40;
-  color: white;
+  background: #ffffff;
+  color: var(--text-primary);
 }
 
 /* Buttons */
@@ -175,12 +175,16 @@ option {
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(212, 193, 165, 0.2);
   color: var(--text-secondary);
 }
 
+.btn-icon:hover {
+  background: rgba(212, 193, 165, 0.4);
+}
+
 .btn-danger:hover {
-  background: rgba(239, 68, 68, 0.2);
+  background: #fee2e2;
   color: #ef4444;
 }
 
@@ -208,8 +212,8 @@ option {
 
 .job-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
-  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 24px 0 rgba(62, 49, 36, 0.1);
+  border-color: var(--accent-color);
 }
 
 .card-header {
@@ -220,7 +224,8 @@ option {
 }
 
 .position-title {
-  font-size: 1.25rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
   font-weight: 600;
   margin: 0;
   line-height: 1.2;
@@ -284,4 +289,232 @@ option {
 
 .fade-in {
   animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Tabs */
+.tabs-container {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 1px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: -1px;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+/* Job Openings Component */
+.job-openings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.job-openings-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tier-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tier-filter label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.tier-filter select {
+  width: auto;
+  min-width: 120px;
+  padding: 0.5rem 1rem;
+}
+
+.advanced-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  align-items: end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.filter-group select,
+.filter-group input {
+  padding: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.openings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.opening-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.opening-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow);
+  border-color: var(--accent-color);
+}
+
+/* Category specific styles */
+.opening-card.it-technical {
+  border-left: 4px solid #3b82f6; /* Blue */
+}
+.opening-card.non-technical {
+  border-left: 4px solid #10b981; /* Green */
+}
+.opening-card.government---state {
+  border-left: 4px solid #f59e0b; /* Amber */
+}
+.opening-card.government---central {
+  border-left: 4px solid #8b5cf6; /* Purple */
+}
+
+.opening-card-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.opening-card-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.company-name {
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.category-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-left: auto;
+}
+
+.category-badge.it-technical { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+.category-badge.non-technical { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.category-badge.government---state { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.category-badge.government---central { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+
+.job-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.advanced-meta {
+  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.add-to-tracker-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--accent-color);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-to-tracker-btn:hover {
+  background: var(--accent-color);
+  color: white;
+}
+
+.no-jobs-msg {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-secondary);
+  font-style: italic;
 }
